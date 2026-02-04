@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen Photography - Client Portal</title>
+  <meta name="description" content="Client portal for Lumen Photography. Access and download your images.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.png" alt="Lumen Photography logo">
+        <span class="brand-name">Lumen Photography</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#packages">Packages</a>
+        <a href="offers.html">Offers</a>
+        <a href="index.html#booking">Book</a>
+        <a href="portal.html">Client Portal</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <a class="btn btn-ghost" href="index.html#booking">Book now</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section portal-hero">
+      <div class="container reveal">
+        <div class="section-title">
+          <h1>Client portal</h1>
+          <p>Log in to access and download your delivered images.</p>
+        </div>
+        <div class="portal-grid">
+          <div class="portal-card">
+            <h3>Login</h3>
+            <form id="portal-login" class="portal-form">
+              <label>
+                Username (client name)
+                <input type="text" id="portal-name" name="portal-name" placeholder="Full name" required>
+              </label>
+              <label>
+                Password
+                <input type="password" id="portal-password" name="portal-password" placeholder="Password from email" required>
+              </label>
+              <button type="submit" class="btn btn-primary">Access gallery</button>
+              <p class="form-status" id="portal-status" role="status"></p>
+            </form>
+          </div>
+          <div class="portal-card portal-info">
+            <h3>How it works</h3>
+            <ol class="steps">
+              <li>Submit a booking request.</li>
+              <li>We email portal login details and approval updates.</li>
+              <li>Log in here to view and download your images once approved.</li>
+            </ol>
+            <p class="muted">We send login details by email after your request is submitted.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portal-dashboard" class="section" hidden>
+      <div class="container reveal">
+        <div class="dashboard-header">
+          <div>
+            <h2 id="portal-welcome">Welcome</h2>
+            <p class="muted" id="portal-booking-note">Your gallery is ready for download.</p>
+          </div>
+          <button class="btn btn-outline" id="portal-logout">Log out</button>
+        </div>
+        <div class="dashboard-grid">
+          <div class="portal-card">
+            <h3>Booking details</h3>
+            <div class="detail-list">
+              <div>
+                <span>Package</span>
+                <strong id="portal-package">-</strong>
+              </div>
+              <div>
+                <span>Event date</span>
+                <strong id="portal-date">-</strong>
+              </div>
+              <div>
+                <span>Total estimate</span>
+                <strong id="portal-total">-</strong>
+              </div>
+              <div>
+                <span>Deposit paid</span>
+                <strong id="portal-deposit">-</strong>
+              </div>
+              <div>
+                <span>Balance due</span>
+                <strong id="portal-balance">-</strong>
+              </div>
+            </div>
+          </div>
+          <div class="portal-card">
+            <h3>Downloads</h3>
+            <div class="gallery-grid" id="portal-gallery"></div>
+            <p class="muted">Replace the sample images in assets/gallery with the final delivery files.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Lumen Photography</strong>
+        <p>Client delivery portal for approved bookings.</p>
+      </div>
+      <div>
+        <p>Need help? Call or WhatsApp 0760 191 263.</p>
+      </div>
+      <div>
+        <a href="index.html">Back to website</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/portal.js" defer></script>
+</body>
+</html>

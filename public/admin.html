@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen Photography - Admin Dashboard</title>
+  <meta name="description" content="Admin dashboard for Lumen Photography bookings and client delivery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.png" alt="Lumen Photography logo">
+        <span class="brand-name">Lumen Photography</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#packages">Packages</a>
+        <a href="offers.html">Offers</a>
+        <a href="index.html#booking">Book</a>
+        <a href="portal.html">Client Portal</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      <a class="btn btn-ghost" href="index.html#booking">Book now</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section admin-hero">
+      <div class="container reveal">
+        <div class="section-title">
+          <h1>Admin dashboard</h1>
+          <p>Manage booking requests, approvals, invoices, and gallery uploads.</p>
+        </div>
+
+        <div class="admin-login" id="admin-login">
+          <div class="portal-card">
+            <h3>Admin login</h3>
+            <form id="admin-login-form" class="portal-form">
+              <label>
+                Email
+                <input type="email" id="admin-email" placeholder="admin@email.com" required>
+              </label>
+              <label>
+                Password
+                <input type="password" id="admin-password" placeholder="Password" required>
+              </label>
+              <button type="submit" class="btn btn-primary">Sign in</button>
+              <p class="form-status" id="admin-status" role="status"></p>
+            </form>
+          </div>
+          <div class="portal-card portal-info">
+            <h3>Admin tools</h3>
+            <ol class="steps">
+              <li>Review new booking requests.</li>
+              <li>Approve bookings and send invoices.</li>
+              <li>Upload client galleries for download.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin-dashboard" class="section" hidden>
+      <div class="container reveal">
+        <div class="dashboard-header">
+          <div>
+            <h2>Booking overview</h2>
+            <p class="muted" id="admin-summary">Loading bookings...</p>
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-outline" id="admin-refresh">Refresh</button>
+            <button class="btn btn-outline" id="admin-export">Export CSV</button>
+            <button class="btn btn-outline" id="admin-logout">Log out</button>
+          </div>
+        </div>
+
+        <div class="admin-filters">
+          <label>
+            Event date from
+            <input type="date" id="admin-filter-start">
+          </label>
+          <label>
+            Event date to
+            <input type="date" id="admin-filter-end">
+          </label>
+          <div class="filter-actions">
+            <button class="btn btn-outline" id="admin-filter-apply">Apply filter</button>
+            <button class="btn btn-ghost" id="admin-filter-clear">Clear</button>
+          </div>
+        </div>
+
+        <div class="admin-offers">
+          <div class="admin-offers-header">
+            <div>
+              <h2>Special offers</h2>
+              <p class="muted" id="offers-summary">Loading offers...</p>
+            </div>
+          </div>
+
+          <form id="offer-create-form" class="offer-form">
+            <label>
+              Offer title
+              <input type="text" name="title" placeholder="Wedding + video bundle" required>
+            </label>
+            <label>
+              Description
+              <textarea name="description" rows="2" placeholder="Describe what's included"></textarea>
+            </label>
+            <label>
+              Price or value
+              <input type="text" name="price" placeholder="UGX 1,800,000">
+            </label>
+            <label>
+              CTA label
+              <input type="text" name="ctaLabel" placeholder="Book this offer">
+            </label>
+            <label>
+              CTA link
+              <input type="text" name="ctaUrl" placeholder="index.html#booking">
+            </label>
+            <div class="form-row">
+              <label>
+                Starts on
+                <input type="date" name="startsAt">
+              </label>
+              <label>
+                Ends on
+                <input type="date" name="endsAt">
+              </label>
+            </div>
+            <label class="checkbox">
+              <input type="checkbox" name="isActive" checked>
+              Active
+            </label>
+            <button type="submit" class="btn btn-outline">Publish offer</button>
+          </form>
+
+          <div class="offers-grid admin-offer-grid" id="admin-offers"></div>
+        </div>
+
+        <div class="admin-stats" id="admin-stats"></div>
+        <div class="admin-bookings" id="admin-bookings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Lumen Photography</strong>
+        <p>Admin booking console.</p>
+      </div>
+      <div>
+        <p>Need support? Call or WhatsApp 0760 191 263.</p>
+      </div>
+      <div>
+        <a href="index.html">Back to website</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/admin.js" defer></script>
+</body>
+</html>
